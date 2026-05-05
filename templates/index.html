@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kumbara-Kala 🏺</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏺</text></svg>"/>
+  <meta name="theme-color" content="#8B4513"/>
+  <meta name="description" content="Kumbara-Kala — Digital Story Cards for Karnataka Clay Pottery"/>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<!-- LOADING SCREEN -->
+<div id="loadingScreen" style="
+  position:fixed; inset:0; z-index:9999;
+  background:linear-gradient(135deg,#5C2E00,#8B4513);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  transition: opacity 0.6s ease;">
+  <div style="font-size:5rem; animation: pulse 1.5s infinite;">🏺</div>
+  <div style="
+    font-family:'Playfair Display',serif;
+    font-size:2rem; color:#F0D080;
+    margin-top:20px; letter-spacing:2px;">
+    Kumbara-Kala
+  </div>
+  <div style="color:rgba(255,255,255,0.6); margin-top:8px; font-size:1rem;">
+    ಕುಂಬಾರ ಕಲೆ — Loading Heritage...
+  </div>
+  <div style="
+    margin-top:32px; width:200px; height:4px;
+    background:rgba(255,255,255,0.1); border-radius:2px; overflow:hidden;">
+    <div id="loadBar" style="
+      height:100%; width:0%;
+      background:linear-gradient(90deg,#C9A84C,#F0D080);
+      border-radius:2px;
+      transition: width 0.1s ease;">
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes pulse {
+  0%,100% { transform: scale(1);   }
+  50%      { transform: scale(1.1); }
+}
+</style>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">🏺</span>
+      <span class="nav-title">Kumbara-Kala</span>
+      <span class="nav-subtitle">ಕುಂಬಾರ ಕಲೆ</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link active">Catalog</a>
+      <a href="/generator" class="nav-link">Story Generator</a>
+      <a href="/artisan" class="nav-link">Meet the Maker</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Clay. Culture. Legacy.</h1>
+      <p class="hero-subtitle">Discover the ancient wisdom of Karnataka's master potters — crafting health, harmony, and heritage one pot at a time.</p>
+      <a href="/generator" class="hero-btn">Generate Your Story Card ✨</a>
+    </div>
+    <div class="hero-overlay"></div>
+  </section>
+
+  <!-- CATALOG SECTION -->
+  <section class="catalog-section">
+    <div class="section-header">
+      <h2 class="section-title">Our Clay Collection</h2>
+      <p class="section-desc">Each piece tells a story of tradition, health, and craftsmanship</p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterItems('all')">All</button>
+      <button class="filter-btn" onclick="filterItems('utensil')">Utensils</button>
+      <button class="filter-btn" onclick="filterItems('cookware')">Cookware</button>
+      <button class="filter-btn" onclick="filterItems('lamp')">Lamps</button>
+      <button class="filter-btn" onclick="filterItems('decor')">Decor</button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Items loaded by JS -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>🏺 Kumbara-Kala — Preserving Karnataka's Clay Heritage</p>
+    <p>Made with ❤️ for Hackathon 2026</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('Service Worker registered!', reg))
+          .catch(err => console.error('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html> 

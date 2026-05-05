@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Story Generator — Kumbara-Kala</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏺</text></svg>"/>
+  <meta name="theme-color" content="#8B4513"/>
+  <meta name="description" content="Kumbara-Kala — Digital Story Cards for Karnataka Clay Pottery"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="manifest" href="/manifest.json" />
+</head>
+<!-- LOADING SCREEN -->
+<div id="loadingScreen" style="
+  position:fixed; inset:0; z-index:9999;
+  background:linear-gradient(135deg,#5C2E00,#8B4513);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  transition: opacity 0.6s ease;">
+  <div style="font-size:5rem; animation: pulse 1.5s infinite;">🏺</div>
+  <div style="
+    font-family:'Playfair Display',serif;
+    font-size:2rem; color:#F0D080;
+    margin-top:20px; letter-spacing:2px;">
+    Kumbara-Kala
+  </div>
+  <div style="color:rgba(255,255,255,0.6); margin-top:8px; font-size:1rem;">
+    ಕುಂಬಾರ ಕಲೆ — Loading Heritage...
+  </div>
+  <div style="
+    margin-top:32px; width:200px; height:4px;
+    background:rgba(255,255,255,0.1); border-radius:2px; overflow:hidden;">
+    <div id="loadBar" style="
+      height:100%; width:0%;
+      background:linear-gradient(90deg,#C9A84C,#F0D080);
+      border-radius:2px;
+      transition: width 0.1s ease;">
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes pulse {
+  0%,100% { transform: scale(1);   }
+  50%      { transform: scale(1.1); }
+}
+</style>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">🏺</span>
+      <span class="nav-title">Kumbara-Kala</span>
+      <span class="nav-subtitle">ಕುಂಬಾರ ಕಲೆ</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Catalog</a>
+      <a href="/generator" class="nav-link active">Story Generator</a>
+      <a href="/artisan" class="nav-link">Meet the Maker</a>
+    </div>
+  </nav>
+
+  <!-- GENERATOR SECTION -->
+  <section class="generator-section">
+    <div class="section-header">
+      <h2 class="section-title">✨ Benefit Card Generator</h2>
+      <p class="section-desc">Select a clay item and generate a shareable story card powered by AI</p>
+    </div>
+
+    <div class="generator-container">
+
+      <!-- LEFT: Form -->
+      <div class="generator-form">
+        <div class="form-group">
+          <label>Select Clay Item</label>
+          <select id="itemSelect" onchange="updateItemType()">
+            <option value="">-- Choose an item --</option>
+            <option value="Curd Pot" data-type="utensil">Curd Pot</option>
+            <option value="Water Pot (Matka)" data-type="utensil">Water Pot (Matka)</option>
+            <option value="Clay Lamp (Diya)" data-type="lamp">Clay Lamp (Diya)</option>
+            <option value="Cooking Pot" data-type="cookware">Cooking Pot</option>
+            <option value="Flower Vase" data-type="decor">Flower Vase</option>
+            <option value="Clay Plate" data-type="utensil">Clay Plate</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Artisan Name</label>
+          <input type="text" id="artisanName" placeholder="e.g. Ramaiah Kumbara" />
+        </div>
+
+        <div class="form-group">
+          <label>Village / District</label>
+          <input type="text" id="village" placeholder="e.g. Dharwad, Karnataka" />
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number (shown on card)</label>
+          <input type="text" id="phone" placeholder="e.g. +91 98765 43210" />
+        </div>
+
+        <button class="generate-btn" onclick="generateStory()">
+          <span id="generateBtnText">✨ Generate Story Card</span>
+        </button>
+      </div>
+
+      <!-- RIGHT: Card Preview -->
+      <div class="card-preview-section">
+        <h3>Card Preview</h3>
+
+        <!-- Benefit Card -->
+        <div class="benefit-card" id="benefitCard">
+          <div class="card-placeholder" id="cardPlaceholder">
+            <span>🏺</span>
+            <p>Your benefit card will appear here</p>
+          </div>
+
+          <div class="card-content" id="cardContent" style="display:none">
+            <div class="card-top">
+              <div class="card-logo">🏺 Kumbara-Kala</div>
+              <div class="card-badge">ಕರ್ನಾಟಕ Heritage</div>
+            </div>
+            <div class="card-item-name" id="cardItemName"></div>
+            <div class="card-headline" id="cardHeadline"></div>
+            <div class="card-benefits">
+              <div class="card-benefit-row" id="cardBenefit1"></div>
+              <div class="card-benefit-row" id="cardBenefit2"></div>
+            </div>
+            <div class="card-heritage" id="cardHeritage"></div>
+            <div class="card-cta" id="cardCta"></div>
+            <div class="card-artisan-info">
+              <span id="cardArtisanName"></span>
+              <span id="cardPhone"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card-actions" id="cardActions" style="display:none">
+          <button class="action-btn download-btn" onclick="downloadCard()">
+            ⬇️ Download Card
+          </button>
+          <button class="action-btn whatsapp-btn" onclick="shareWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Share on WhatsApp
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Canvas (hidden, used for download) -->
+  <canvas id="cardCanvas" style="display:none"></canvas>
+
+  <footer class="footer">
+    <p>🏺 Kumbara-Kala — Preserving Karnataka's Clay Heritage</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/canvas.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('Service Worker registered!', reg))
+          .catch(err => console.error('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

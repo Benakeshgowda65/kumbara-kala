@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Curd Pot",
+      "type": "utensil",
+      "image": "curd_pot.jpg",
+      "description": "Traditional clay curd pot for natural fermentation",
+      "benefits": ["Maintains pH balance", "Natural cooling"],
+      "price": "₹150"
+    },
+    {
+      "id": 2,
+      "name": "Water Pot (Matka)",
+      "type": "utensil",
+      "image": "matka.jpg",
+      "description": "Natural clay water pot for cool drinking water",
+      "benefits": ["Natural cooling", "Alkaline water"],
+      "price": "₹200"
+    },
+    {
+      "id": 3,
+      "name": "Clay Lamp (Diya)",
+      "type": "lamp",
+      "image": "diya.jpg",
+      "description": "Handcrafted clay lamp for festivals",
+      "benefits": ["Eco-friendly", "Non-toxic"],
+      "price": "₹20"
+    },
+    {
+      "id": 4,
+      "name": "Cooking Pot",
+      "type": "cookware",
+      "image": "cooking_pot.jpg",
+      "description": "Clay cooking pot for healthy slow cooking",
+      "benefits": ["Non-toxic cooking", "Retains minerals"],
+      "price": "₹350"
+    },
+    {
+      "id": 5,
+      "name": "Flower Vase",
+      "type": "decor",
+      "image": "vase.jpg",
+      "description": "Artistic clay vase with traditional patterns",
+      "benefits": ["Eco-friendly", "Biodegradable"],
+      "price": "₹250"
+    },
+    {
+      "id": 6,
+      "name": "Clay Plate",
+      "type": "utensil",
+      "image": "plate.jpg",
+      "description": "Traditional clay plate for healthy eating",
+      "benefits": ["Non-toxic", "Natural minerals"],
+      "price": "₹100"
+    }
+  ]
+} 
